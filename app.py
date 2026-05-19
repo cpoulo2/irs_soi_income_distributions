@@ -295,8 +295,7 @@ def main():
         source_income['Source of Income (%)'] = source_income['Amount']/source_income['inc']
         
         # Find the sum of income for each source
-        share = source_income.groupby(['Income Source']).sum('Amount').reset_index()
-        share = share[["Income Source", "Amount"]]
+        share = source_income.groupby(['Income Source'])['Amount'].sum().reset_index()
         share.columns = ['Income Source', 'Share of Income']
         # Merge with ource_income DataFrame
         source_income = pd.merge(source_income, share, on='Income Source', how='left')
@@ -776,8 +775,7 @@ def main():
         source_income['Source of Income (%)'] = source_income['Amount']/source_income['inc']
         
         # Find the sum of income for each source
-        share = source_income.groupby(['Income Source']).sum('Amount').reset_index()
-        share = share[["Income Source", "Amount"]]
+        share = source_income.groupby(['Income Source'])['Amount'].sum().reset_index()
         share.columns = ['Income Source', 'Share of Income']
         # Merge with ource_income DataFrame
         source_income = pd.merge(source_income, share, on='Income Source', how='left')
