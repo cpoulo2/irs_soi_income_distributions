@@ -12,9 +12,9 @@ def load_data():
     """Load IL income inequality dataset."""
     try:
         df = pd.read_csv(r"data.csv")
-        # Make sure all columns except 'state' are numeric
+        # Make sure all columns except 'state' and 'agi_stub_cat' are numeric
         for col in df.columns:
-            if col != 'state':
+            if col != 'state' and col != 'agi_stub_cat':
                 df[col] = pd.to_numeric(df[col], errors='coerce')
         return df
     except FileNotFoundError as e:
@@ -272,6 +272,7 @@ def main():
         # Share of income
         st.subheader("Figure 4: Source of Income by Income Group (2022)")
         # Create a 2022 dataframe with IL data on source of income by income group
+        st.dataframe(df)
         source_income = df.copy()
         source_income = source_income[(source_income['year'] == 2022) & (source_income['state'] == "IL")]
         source_income = source_income[source_income['agi_stub'] != 0]
@@ -293,6 +294,7 @@ def main():
                                         value_name='Amount')
 
         source_income['Source of Income (%)'] = source_income['Amount']/source_income['inc']
+
         
         # Find the sum of income for each source
         share = source_income.groupby(['Income Source'])['Amount'].sum().reset_index()
