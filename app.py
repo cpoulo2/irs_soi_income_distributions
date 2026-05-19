@@ -13,7 +13,9 @@ def load_data():
     try:
         df = pd.read_csv(r"data.csv")
         # Make sure all columns except 'state' are numeric
-        df = df.apply(pd.to_numeric, errors='ignore')
+        for col in df.columns:
+            if col != 'state':
+                df[col] = pd.to_numeric(df[col], errors='coerce')
         return df
     except FileNotFoundError as e:
         st.error(f"Data file not found: {e}. Please ensure the CSV files are in the correct location.")
