@@ -272,7 +272,7 @@ def main():
         # Share of income
         st.subheader("Figure 4: Source of Income by Income Group (2022)")
         # Create a 2022 dataframe with IL data on source of income by income group
-        st.dataframe(df)
+
         source_income = df.copy()
         source_income = source_income[(source_income['year'] == 2022) & (source_income['state'] == "IL")]
         source_income = source_income[source_income['agi_stub'] != 0]
